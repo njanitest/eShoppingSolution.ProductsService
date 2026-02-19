@@ -1,0 +1,33 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using BusinessLogicLayer.DTO;
+using FluentValidation.Validators;
+using FluentValidation.AspNetCore;
+using FluentValidation;
+
+namespace BusinessLogicLayer.Validators;
+
+public class ProductAddRequestValidator : AbstractValidator<ProductAddRequest>
+{
+    public ProductAddRequestValidator()
+    {
+        //ProductName
+        RuleFor(temp => temp.ProductName)
+          .NotEmpty().WithMessage("Product Name can't be blank");
+
+        //Category
+        RuleFor(temp => temp.Category)
+          .IsInEnum().WithMessage("Product Name can't be blank");
+
+        //UnitPrice
+        RuleFor(temp => temp.UnitPrice)
+          .InclusiveBetween(0, double.MaxValue).WithMessage($"Unit Price should between 0 to {double.MaxValue}");
+
+        //QuantityInStock
+        RuleFor(temp => temp.QuantityInStock)
+          .InclusiveBetween(0, int.MaxValue).WithMessage($"Quantity in Stock should between 0 to {int.MaxValue}");
+    }
+}
