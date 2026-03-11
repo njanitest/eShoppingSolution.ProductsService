@@ -12,8 +12,17 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddDataAccessLayer(this IServiceCollection services, IConfiguration configuration)
     {
+        string connectionStringTemplate = configuration.GetConnectionString("DefaultConnection")!;
+
+        string connectionString = connectionStringTemplate
+            .Replace("$MYSQL_HOST", Environment.GetEnvironmentVariable("MYSQL_HOST"))
+            .Replace("$MYSQL_PORT", Environment.GetEnvironmentVariable("MYSQL_PORT"))
+            .Replace("$MYSQL_DB", Environment.GetEnvironmentVariable("MYSQL_DB"))
+            .Replace("$MYSQL_USER", Environment.GetEnvironmentVariable("MYSQL_USER"))
+            .Replace("$MYSQL_PASSWORD", Environment.GetEnvironmentVariable("MYSQL_PASSWORD"));
+
         services.AddDbContext<ProductDbContext>(options => {
-            options.UseMySQL(configuration.GetConnectionString("DefaultConnection")!);
+            options.UseMySQL(connectionString);
         });
 
         services.AddScoped<IProductsRepository, ProductsRepository>();

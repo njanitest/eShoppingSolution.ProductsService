@@ -7,13 +7,16 @@ using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
+//DI Injection Data access
 builder.Services.AddDataAccessLayer(builder.Configuration);
+
+//DI Injection Business Layer
 builder.Services.AddBusinessLogicLayer();
 
 builder.Services.AddControllers();
 
 
-//Add Flueint Validations
+//Add Fluent Validations
 builder.Services.AddFluentValidationAutoValidation();
 
 //Add model binder to read values from JSON to enum
@@ -36,14 +39,12 @@ builder.Services.AddCors(options => {
 });
 
 
-//builder.Services.AddAuthorization();
-
 
 var app = builder.Build();
-
+//1. Exception Handling Middleware
 app.UseExceptionHandlingMiddleware();
-app.UseRouting();
 
+app.UseRouting();
 app.UseCors();
 
 app.UseSwagger();

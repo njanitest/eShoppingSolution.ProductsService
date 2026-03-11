@@ -18,9 +18,16 @@ public static class ProductAPIEndpoints
         });
 
         //api/products/search/product-id/{productID}
-        app.MapGet("api/products/search/product-id/{productID}", async (IProductsService productService, Guid productID) =>
+        app.MapGet("api/products/search/product-id/{productID:guid}", async (IProductsService productService, Guid productID) =>
         {
+            //await Task.Delay(100);
+            //throw new NotImplementedException();
+
             ProductResponse? product = await productService.GetProductByCondition(temp => temp.ProductID == productID);
+
+            if (product == null)
+                return Results.NotFound();
+
             return Results.Ok(product);
         });
 

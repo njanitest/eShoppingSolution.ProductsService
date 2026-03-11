@@ -32,7 +32,6 @@ namespace ProductsMicroservice.Api.Middleware
                 httpContext.Response.StatusCode = 500;
                 await httpContext.Response.WriteAsJsonAsync(new { Message = ex.Message, Type = ex.GetType().ToString() });
             }
-            
         }
     }
 
